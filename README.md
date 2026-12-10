@@ -61,7 +61,12 @@ two DNS changes. Email (Microsoft 365) is not affected.
    | A | `@` | `185.199.110.153` | add |
    | A | `@` | `185.199.111.153` | add |
    | A | `www` | `185.104.28.238` (Vimexx parking page) | delete |
-   | CNAME | `www` | `<account>.github.io` | add |
+   | AAAA | `www` | `2a06:2ec0:1::ffed` (Vimexx parking page) | delete |
+   | CNAME | `www` | `daankrn.github.io.` (with the trailing dot) | add |
+
+   Vimexx refuses the CNAME ("CNAME is niet uniek") while any other `www` record
+   exists, and wants hostnames ending in a dot like its other records
+   (`autodiscover.outlook.com.`), otherwise "Hostnaam is niet geldig".
 
    **Do not touch** the MX record (`…mail.protection.outlook.com`), the TXT records
    (`v=spf1 …`, `MS=…`) or any `autodiscover` record — those keep email working.
